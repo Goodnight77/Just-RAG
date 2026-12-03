@@ -74,22 +74,16 @@ rag-chatbot/
 # Clone or download this project
 # Navigate to the project folder
 
-# Create virtual environment
-python -m venv venv
+# Create virtual environment and install dependencies (https://docs.astral.sh/uv/)
+uv venv
+uv pip install -r requirements.txt
 
-# Activate it
-# Windows:
-venv\Scripts\activate
-# Mac/Linux:
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
+# Then prefix commands with `uv run`, e.g. `uv run python main.py`
 ```
 
 ### 2. Get API Key
 
-1. Go to [Google AI Studio](https://makersuite.google.com/app/apikey)
+1. Go to [Google AI Studio](https://aistudio.google.com/apikey)
 2. Create a new API key
 3. Create a `.env` file in the project folder:
 > You can use .env.example as a template 
@@ -197,8 +191,8 @@ For a complete walkthrough and example outputs, check out this [tutorial](https:
 - Check the file path is correct
 
 **"Module not found"**
-- Make sure you activated your virtual environment
-- Run `pip install -r requirements.txt` again
+- Run `uv pip install -r requirements.txt` again
+- Run scripts with `uv run python main.py` so the project venv is used
 
 **"Model not available"**
 - The Gemini model might not be available in your region

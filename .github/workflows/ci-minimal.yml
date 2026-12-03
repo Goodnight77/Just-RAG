@@ -29,3 +29,8 @@ jobs:
       - name: Python syntax check
         run: |
           python -m compileall -q .
+
+      - name: Validate notebooks
+        run: |
+          pip install -q nbformat
+          git ls-files '*.ipynb' | xargs -d '\n' python -c "import sys, nbformat; [nbformat.validate(nbformat.read(f, as_version=4)) for f in sys.argv[1:]]"

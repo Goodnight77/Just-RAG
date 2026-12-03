@@ -7,15 +7,15 @@ Fast PDF chat with Groq + Qdrant vector storage.
 ## Quick Start
 
 ```bash
-# Install dependencies
-pip install -r requirements.txt
+# Install dependencies (https://docs.astral.sh/uv/)
+uv venv && uv pip install -r requirements.txt
 
 # Set up environment
 # Create .env file with:
 # COHERE_API_KEY=your_key_here
 # GROQ_API_KEY=
 # Run
-streamlit run main.py
+uv run streamlit run main.py
 ```
 
 ## Features
