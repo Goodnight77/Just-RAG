@@ -1,16 +1,10 @@
-langchain
-python-dotenv
-streamlit
-openai
-qdrant-client
-tiktoken
-
-
-langchain-community
-langchain-groq 
-# uncomment to use huggingface llms
-# huggingface-hub==0.14.1
-
-# uncomment to use instructor embeddings
-# InstructorEmbedding==1.0.1
-# sentence-transformers==2.2.2
+# notebook uses legacy langchain imports: stay on 0.3
+langchain>=0.3,<1.0
+langchain-community>=0.3,<0.4
+langchain-groq>=0.3,<0.4
+langchain-huggingface>=0.1,<0.4
+qdrant-client>=1.12,<2.0
+openai>=1.40,<3.0
+tiktoken>=0.7
+streamlit>=1.40,<2.0
+python-dotenv>=1.0,<2.0

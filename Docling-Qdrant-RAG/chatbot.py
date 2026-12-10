@@ -1,6 +1,6 @@
 import logging
 from typing import List, Dict, Any
-import google.generativeai as genai
+from google import genai
 from config import Config
 from document_processor import DocumentProcessor
 from vector_store import VectorStore
@@ -15,8 +15,7 @@ class RAGChatbot:
         Config.validate()
         
         # Configure Gemini
-        genai.configure(api_key=Config.GEMINI_API_KEY)
-        self.model = genai.GenerativeModel(Config.GEMINI_MODEL)
+        self.client = genai.Client(api_key=Config.GEMINI_API_KEY)
         
         # Initialize components
         self.document_processor = DocumentProcessor()
@@ -93,7 +92,7 @@ Context:
 Question: {query}
 Answer:"""
             
-            response = self.model.generate_content(prompt)
+            response = self.client.models.generate_content(model=Config.GEMINI_MODEL, contents=prompt)
             return response.text.strip()
             
         except Exception as e:

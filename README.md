@@ -6,23 +6,23 @@
 
 <p>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
-  <a href="#"><img src="https://img.shields.io/github/last-commit/Goodnight77/Just-RAG" alt="GitHub last commit"></a>
-  <a href="#"><img src="https://img.shields.io/github/stars/Goodnight77/Just-RAG?style=social" alt="GitHub stars"></a>
+  <a href="https://github.com/Goodnight77/Just-RAG/commits/main"><img src="https://img.shields.io/github/last-commit/Goodnight77/Just-RAG" alt="GitHub last commit"></a>
+  <a href="https://github.com/Goodnight77/Just-RAG/stargazers"><img src="https://img.shields.io/github/stars/Goodnight77/Just-RAG?style=social" alt="GitHub stars"></a>
   <a href="https://discord.gg/qdrant"><img src="https://img.shields.io/badge/Discord-Qdrant%20Community-blueviolet" alt="Discord"></a>
   <a href="https://github.com/langchain-ai/langchain"><img src="https://img.shields.io/badge/LangChain-GitHub-000?logo=github" alt="LangChain GitHub"></a>
 </p>
 
 <p>
-    ✨ A curated collection of Retrieval-Augmented Generation (RAG) tutorials and examples using <a href="https://qdrant.tech/">Qdrant</a> vector database and modern AI models. ✨
+    Hands-on Retrieval-Augmented Generation (RAG) tutorials with <a href="https://qdrant.tech/">Qdrant</a>, from a first vector search to agentic RAG, plus a RAG interview prep guide.
 </p>
 
 <div align="center">
   <h3>
-    <a href="#project-overview">Projects</a> |
-    <a href="#use-cases">Use Cases</a> |
-    <a href="#featured-articles">Articles</a> |
-    <a href="#contributing">Contributing</a> |
-    <a href="#contact">Contact</a>
+    <a href="#start-here">Start here</a> |
+    <a href="#projects">Projects</a> |
+    <a href="#rag-interview-prep">Interview prep</a> |
+    <a href="#articles">Articles</a> |
+    <a href="#contributing">Contributing</a>
   </h3>
 </div>
 
@@ -30,41 +30,41 @@
 
 ---
 
-## Project Overview
+## Start here
 
-| Folder                | Description                                                                 | Technologies / Models / Frameworks                |
-|-----------------------|-----------------------------------------------------------------------------|---------------------------------------------------|
-| [AINS_qdrant_talk](AINS_qdrant_talk)      | Qdrant tutorial and hands-on notebooks for beginners and workshops.         | Qdrant, LangChain                    |
-| [Ask-your-websites](Ask-your-websites)     | RAG pipeline for Qdrant docs Q&A from web links, with Colab support.        | Qdrant, LangChain, OpenAI          |
-| [Docling-Qdrant-RAG](Docling-Qdrant-RAG) (Beginner-friendly implementation for quick starts)    | RAG chatbot for PDF Q&A using Docling and Gemini AI.                        | Qdrant, Docling, Gemini AI, BGE Embeddings        |
-| [Agentic-Qdrant-RAG](Agentic-Qdrant-RAG)   | Advanced agentic RAG system for intelligent PDF analysis and retrieval.     | Qdrant, LangGraph, OpenAI GPT-4o Vision, pypdfium2 |
-| [Bolt-RAG-with-Qroq-Qdrant](Bolt-RAG-with-Qroq-and-Qdrant)   | Lightning-fast PDF chat with multi-session support and modern UI.           | Qdrant, Groq, Cohere, LangChain, Streamlit        |
-| [rag-interview-prep](rag-interview-prep)   | Prep for the RAG portion of interviews: Q&A by pipeline stage, system-design scenarios, debug exercises, cheat sheets.  | -        |
+1. **New to vector search?** Run the [AINS Qdrant talk notebook](AINS_qdrant_talk) to see collections, embeddings and search end to end.
+2. **Want a working app?** Build the [Docling + Qdrant PDF chatbot](Docling-Qdrant-RAG), a small, readable Python project.
+3. **Ready for more?** Try the [Agentic RAG notebook](Agentic-Qdrant-RAG), where a LangGraph agent decides when and how to retrieve.
+4. **Interviewing?** Jump to [RAG interview prep](rag-interview-prep).
+
+Python projects install with [uv](https://docs.astral.sh/uv/): `uv venv && uv pip install -r requirements.txt`.
+
+## Projects
+
+| Project | Level | What it does | Stack | Run |
+|---|---|---|---|---|
+| [AINS_qdrant_talk](AINS_qdrant_talk) | Beginner | Workshop notebook: Qdrant basics, embeddings, first RAG chain | Qdrant, LangChain, Groq | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Goodnight77/Just-RAG/blob/main/AINS_qdrant_talk/Qdrant_talk.ipynb) |
+| [Docling-Qdrant-RAG](Docling-Qdrant-RAG) | Beginner | CLI chatbot that answers questions about your PDFs | Qdrant, Docling, FastEmbed, Gemini | `uv run python main.py` |
+| [Ask-your-websites](Ask-your-websites) | Intermediate | Q&A over web pages (Qdrant docs as the example) | Qdrant, LangChain, OpenAI | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Goodnight77/Just-RAG/blob/main/Ask-your-websites/ask_your_websites_with_qdrant.ipynb) |
+| [Bolt-RAG-with-Groq-and-Qdrant](Bolt-RAG-with-Groq-and-Qdrant) | Intermediate | Streamlit PDF chat with multiple sessions | Qdrant, Groq, Cohere, LangChain, Streamlit | `uv run streamlit run main.py` |
+| [Agentic-Qdrant-RAG](Agentic-Qdrant-RAG) | Advanced | Agentic RAG over PDFs, including figures via vision | Qdrant, LangGraph, OpenAI GPT-4o, pypdfium2 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Goodnight77/Just-RAG/blob/main/Agentic-Qdrant-RAG/Agentic_PDF_RAG.ipynb) |
+
+## RAG interview prep
+
+[rag-interview-prep](rag-interview-prep) covers the RAG part of ML/AI engineering interviews:
+
+- [Q&A by pipeline stage](rag-interview-prep/qa-by-stage.md): chunking, embeddings, indexing, retrieval, reranking, generation, evaluation
+- [System design scenarios](rag-interview-prep/system-design-scenarios.md): "design a RAG system for X" with answer sketches
+- [Debug scenarios](rag-interview-prep/debug-scenarios.md): diagnose a broken RAG system
+- [Cheat sheets](rag-interview-prep/cheatsheets.md): chunking strategies, vector DBs, rerankers, distance metrics
+
+<p align="center"><img src="assets/rag-interview-prep/pipeline-overview.png" alt="RAG pipeline overview" width="700"></p>
 
 ## Related Repository
 
 - [rag-skills](https://github.com/Goodnight77/rag-skills): A companion repository focused on practical RAG skills, reusable patterns, and hands-on building blocks for retrieval-augmented generation workflows.
 
-## Use Cases
-
-**Enterprise Applications:**
-- Legal document review and analysis
-- Technical documentation Q&A
-- Research paper analysis
-- Customer support knowledge bases
-
-**Educational & Research:**
-- Academic paper analysis
-- Interactive learning materials
-- Literature review automation
-- Cross-document research
-
-**Personal Productivity:**
-- Document assistant and note-taking
-- Reading companion for books/articles
-- Meeting notes summarization
-
-## Featured Articles
+## Articles
 
 - [Why Qdrant Will Be Your Favorite Vector Database](https://medium.com/@mohammedarbinsibi/why-qdrant-will-be-your-favorite-vector-database-setup-in-10-minutes-bc0a79651a14)
 
@@ -74,16 +74,15 @@
 - [How I Built an Agentic RAG System with Qdrant](https://medium.com/@mohammedarbinsibi/how-i-built-an-agentic-rag-system-with-qdrant-to-chat-with-any-pdf-4f680e93397e)
 
 
-## Coming Soon!
+## Roadmap
 
-Will soon expand these tutorials to cover more advanced techniques and integrations, including:
+- Reranking (cross-encoders, Cohere Rerank)
+- Hybrid search in Qdrant: dense + sparse/BM25 with RRF fusion
+- RAG evaluation (Ragas / DeepEval) on the existing projects
+- Fully local RAG with Ollama
+- Advanced chunking, including [Chonkie](https://github.com/chonkie-inc/chonkie)
 
-* Advanced RAG strategies (e.g., re-ranking, query expansion)
-* Integration with other vector databases
-* Deployment strategies for RAG systems
-* More advanced Chunking Techniques and frameworks like [Chonkie](https://github.com/chonkie-inc/chonkie).
-
-Stay tuned for updates!
+Want one of these sooner? Open an issue.
 
 ## Contributing
 

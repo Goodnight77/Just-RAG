@@ -1,5 +1,5 @@
-qdrant-client
-docling
-fastembed
-google-generativeai
-python-dotenv
+qdrant-client>=1.12,<2.0
+docling>=2.0,<3.0
+fastembed>=0.5,<1.0
+google-genai>=1.0,<2.0
+python-dotenv>=1.0,<2.0
